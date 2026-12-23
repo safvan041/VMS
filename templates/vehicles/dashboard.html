@@ -1,0 +1,26 @@
+{% extends "vehicles/base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block breadcrumb %}Dashboard{% endblock %}
+{% block content %}
+  <div class="page-heading">
+    <div><div class="eyebrow">YOUR FLEET AT A GLANCE</div><h1>Dashboard</h1><p class="muted">Welcome back. Here's what's happening with your vehicles.</p></div>
+    <a class="button primary" href="{% url 'car-add' %}"><span>＋</span> Add vehicle</a>
+  </div>
+  <div class="stats-grid">
+    <a class="stat-card" href="{% url 'cars' 'bought' %}"><div class="stat-top"><span>In inventory</span><span class="stat-icon blue">↙</span></div><strong>{{ bought_count }}</strong><small>Vehicles bought</small></a>
+    <a class="stat-card" href="{% url 'cars' 'sold' %}"><div class="stat-top"><span>Vehicles sold</span><span class="stat-icon green">↗</span></div><strong>{{ sold_count }}</strong><small>All time sales</small></a>
+    <a class="stat-card" href="{% url 'owners' %}"><div class="stat-top"><span>Owners</span><span class="stat-icon violet">♙</span></div><strong>{{ owner_count }}</strong><small>Contacts on file</small></a>
+    <a class="stat-card" href="{% url 'documents' %}"><div class="stat-top"><span>Documents</span><span class="stat-icon amber">▤</span></div><strong>{{ document_count }}</strong><small>Records managed</small></a>
+  </div>
+  <div class="dashboard-grid">
+    <section class="panel">
+      <div class="panel-heading"><div><h2>Recent vehicles</h2><p class="muted">Latest activity across your fleet</p></div><a class="text-link" href="{% url 'cars' 'bought' %}">View inventory →</a></div>
+      {% if recent_vehicles %}
+      <div class="table-wrap"><table><thead><tr><th>VEHICLE</th><th>REGISTRATION</th><th>OWNER</th><th>STATUS</th></tr></thead><tbody>
+        {% for vehicle in recent_vehicles %}<tr><td><strong>{{ vehicle.year }} {{ vehicle.make }} {{ vehicle.model }}</strong></td><td>{{ vehicle.registration_number }}</td><td>{{ vehicle.owner|default:"—" }}</td><td><span class="badge {{ vehicle.status }}">{{ vehicle.get_status_display }}</span></td></tr>{% endfor %}
+      </tbody></table></div>
+      {% else %}<div class="empty-state"><span class="empty-icon">⌁</span><strong>Your fleet starts here</strong><p>Add a vehicle to start tracking your inventory.</p><a class="button secondary" href="{% url 'car-add' %}">Add your first vehicle</a></div>{% endif %}
+    </section>
+    <section class="panel revenue-card"><div class="revenue-label"><span class="stat-icon green">↗</span><span>REVENUE FROM SALES</span></div><strong class="revenue-value">${{ sales_total|floatformat:2 }}</strong><p class="muted">Total recorded sale value</p><div class="revenue-bottom"><span>Across {{ sold_count }} vehicle{{ sold_count|pluralize }}</span><a class="text-link" href="{% url 'sales-report' %}">View report →</a></div><div class="revenue-graphic"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></section>
+  </div>
+{% endblock %}

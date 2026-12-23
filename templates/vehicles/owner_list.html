@@ -1,0 +1,10 @@
+{% extends "vehicles/base.html" %}
+{% block title %}Owners{% endblock %}
+{% block breadcrumb %}Owners{% endblock %}
+{% block content %}
+  <div class="page-heading"><div><div class="eyebrow">PEOPLE</div><h1>Owners</h1><p class="muted">Manage the people associated with your vehicles.</p></div><a class="button primary" href="{% url 'owner-add' %}"><span>＋</span> Add owner</a></div>
+  <section class="panel table-panel"><div class="panel-heading"><div><h2>{{ owners|length }} owner{{ owners|length|pluralize }}</h2><p class="muted">Owner contact directory</p></div></div>
+  {% if owners %}<div class="table-wrap"><table><thead><tr><th>OWNER</th><th>EMAIL</th><th>PHONE</th><th>VEHICLES</th><th></th></tr></thead><tbody>
+    {% for owner in owners %}<tr><td><div class="person-cell"><span class="avatar">{{ owner.name|first|upper }}</span><strong>{{ owner.name }}</strong></div></td><td>{{ owner.email|default:"—" }}</td><td>{{ owner.phone|default:"—" }}</td><td>{{ owner.vehicles.count }}</td><td class="actions"><a href="{% url 'owner-edit' owner.pk %}">Edit</a><a class="danger-link" href="{% url 'owner-delete' owner.pk %}">Delete</a></td></tr>{% endfor %}
+  </tbody></table></div>{% else %}<div class="empty-state"><span class="empty-icon">♙</span><strong>No owners added yet</strong><p>Add an owner so you can associate people with vehicles.</p><a class="button secondary" href="{% url 'owner-add' %}">Add owner</a></div>{% endif %}</section>
+{% endblock %}

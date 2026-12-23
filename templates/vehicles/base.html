@@ -1,0 +1,39 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Fleetdesk{% endblock %} · Fleetdesk</title>
+  <link rel="stylesheet" href="{% static 'vehicles/app.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="{% url 'dashboard' %}"><span class="brand-mark">F</span><span>fleetdesk<small>VEHICLE MANAGEMENT</small></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="main-nav">
+        <a class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}"><span class="nav-icon">▦</span>Dashboard</a>
+        <div class="nav-label nav-label-spaced">INVENTORY</div>
+        <a class="{% if request.resolver_match.kwargs.status == 'bought' %}active{% endif %}" href="{% url 'cars' 'bought' %}"><span class="nav-icon">↙</span>Bought cars</a>
+        <a class="{% if request.resolver_match.kwargs.status == 'sold' %}active{% endif %}" href="{% url 'cars' 'sold' %}"><span class="nav-icon">↗</span>Sold cars</a>
+        <a class="{% if request.resolver_match.url_name == 'owners' or 'owner-' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'owners' %}"><span class="nav-icon">♙</span>Owners</a>
+        <a class="{% if request.resolver_match.url_name == 'documents' or 'document-' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'documents' %}"><span class="nav-icon">▤</span>Documents</a>
+        <div class="nav-label nav-label-spaced">INSIGHTS</div>
+        <a class="{% if request.resolver_match.url_name == 'sales-report' %}active{% endif %}" href="{% url 'sales-report' %}"><span class="nav-icon">▥</span>Sales report</a>
+      </nav>
+      <div class="sidebar-bottom"><span class="online-dot"></span>Demo workspace <span class="demo-tag">DEMO</span></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><span class="breadcrumb">Workspace <span>/</span> {% block breadcrumb %}Overview{% endblock %}</span><div class="user-chip"><span class="avatar">V</span><span>Vehicle manager<small>Demo account</small></span></div></header>
+      <section class="page-content">
+        {% if messages %}<div class="messages">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+        {% block content %}{% endblock %}
+      </section>
+      <footer class="footer">Fleetdesk <span>·</span> Vehicle management demo</footer>
+    </main>
+  </div>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

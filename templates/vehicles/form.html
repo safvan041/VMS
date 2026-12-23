@@ -1,0 +1,47 @@
+{% extends "vehicles/base.html" %}
+{% load static %}
+{% block title %}{{ page_title|default:"Edit record" }}{% endblock %}
+{% block breadcrumb %}{{ page_title|default:"Edit record" }}{% endblock %}
+{% block extra_head %}{% if document_formset %}<link rel="stylesheet" href="{% static 'vehicles/owner-documents.css' %}">{% endif %}{% endblock %}
+{% block content %}
+  <div class="page-heading"><div><div class="eyebrow">WORKSPACE</div><h1>{{ page_title|default:"Edit record" }}</h1><p class="muted">Enter the details below and save your changes.</p></div></div>
+  <section class="panel form-panel"><form method="post" {% if document_formset %}enctype="multipart/form-data"{% endif %}>{% csrf_token %}
+    {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="form-grid">{% for field in form %}<div class="field {% if field.name == 'notes' or field.name == 'address' %}field-wide{% endif %}{% if field.name == 'purchase_date' or field.name == 'purchase_price' or field.name == 'sale_date' or field.name == 'sale_price' %} vehicle-type-field{% endif %}" {% if field.name == 'purchase_date' or field.name == 'purchase_price' %}data-vehicle-type-field="bought"{% elif field.name == 'sale_date' or field.name == 'sale_price' %}data-vehicle-type-field="sold"{% endif %}><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="required">*</span>{% endif %}</label>{{ field }}{% if field.help_text %}<small class="help-text">{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</div>{% endfor %}</div>
+    {% if document_formset %}
+      <section class="owner-documents">
+        <div class="owner-documents-heading">
+          <div><h2>Upload owner documents</h2><p>Choose a document type and add clear images of both sides.</p></div>
+        </div>
+        {{ document_formset.management_form }}
+        {% if document_formset.non_form_errors %}<div class="form-errors">{{ document_formset.non_form_errors }}</div>{% endif %}
+        <div class="document-upload-list">
+          {% for document_form in document_formset %}
+            <article class="document-upload-card">
+              <div class="document-card-heading"><strong>{% if document_form.instance.pk %}Document {{ forloop.counter }}{% else %}New document{% endif %}</strong></div>
+              {% for hidden in document_form.hidden_fields %}{{ hidden }}{% endfor %}
+              <div class="document-upload-fields">
+                {% for field in document_form.visible_fields %}
+                  {% if field.name == "DELETE" %}
+                    <div class="document-remove">{{ field }}<label for="{{ field.id_for_label }}">Remove this document</label></div>
+                  {% else %}
+                    <div class="field">
+                      <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="required">*</span>{% endif %}</label>
+                      {{ field }}
+                      {% if field.name == "front_side" or field.name == "back_side" %}<small class="help-text">JPG, PNG, or WebP · up to 5 MB</small>{% endif %}
+                      {% if document_form.instance.pk and field.name == "front_side" and document_form.instance.front_side %}<small class="help-text">Current file: {{ document_form.instance.front_side.name }}</small>{% endif %}
+                      {% if document_form.instance.pk and field.name == "back_side" and document_form.instance.back_side %}<small class="help-text">Current file: {{ document_form.instance.back_side.name }}</small>{% endif %}
+                      {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+                    </div>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+      </section>
+    {% endif %}
+    <div class="form-actions"><a class="button secondary" href="{{ cancel_url|default:'/' }}">Cancel</a><button class="button primary" type="submit">Save changes</button></div>
+  </form></section>
+{% endblock %}
+{% block scripts %}{% if form.status %}<script src="{% static 'vehicles/vehicle-form.js' %}" defer></script>{% endif %}{% endblock %}

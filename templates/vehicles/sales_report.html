@@ -1,0 +1,12 @@
+{% extends "vehicles/base.html" %}
+{% block title %}Sales report{% endblock %}
+{% block breadcrumb %}Sales report{% endblock %}
+{% block content %}
+  <div class="page-heading"><div><div class="eyebrow">INSIGHTS</div><h1>Sales report</h1><p class="muted">Review completed vehicle sales for any date range.</p></div></div>
+  <section class="panel filter-panel"><form method="get" class="filter-form"><div class="filter-title"><strong>Filter sales</strong><small>Choose a sale date range</small></div><label>FROM<input class="form-control" type="date" name="start" value="{{ start }}"></label><label>TO<input class="form-control" type="date" name="end" value="{{ end }}"></label><button class="button primary" type="submit">Apply filters</button>{% if start or end %}<a class="text-link" href="{% url 'sales-report' %}">Clear</a>{% endif %}</form></section>
+  <div class="report-summary"><div class="panel report-total"><span class="stat-icon green">↗</span><div><small>SALES TOTAL</small><strong>${{ sales_total|floatformat:2 }}</strong></div></div><div class="panel report-total"><span class="stat-icon blue">▥</span><div><small>VEHICLES SOLD</small><strong>{{ vehicles|length }}</strong></div></div></div>
+  <section class="panel table-panel"><div class="panel-heading"><div><h2>Sales transactions</h2><p class="muted">Completed sales matching your filters</p></div></div>
+  {% if vehicles %}<div class="table-wrap"><table><thead><tr><th>VEHICLE</th><th>REGISTRATION</th><th>OWNER</th><th>SALE DATE</th><th>SALE PRICE</th><th></th></tr></thead><tbody>
+    {% for vehicle in vehicles %}<tr><td><strong>{{ vehicle.year }} {{ vehicle.make }} {{ vehicle.model }}</strong></td><td>{{ vehicle.registration_number }}</td><td>{{ vehicle.owner|default:"—" }}</td><td>{{ vehicle.sale_date|date:"M j, Y"|default:"—" }}</td><td><strong>${{ vehicle.sale_price|default:0|floatformat:2 }}</strong></td><td class="actions"><a href="{% url 'car-edit' vehicle.pk %}">Edit</a></td></tr>{% endfor %}
+  </tbody></table></div>{% else %}<div class="empty-state"><span class="empty-icon">▥</span><strong>No sales in this date range</strong><p>Mark a vehicle as sold to see it in your report.</p><a class="button secondary" href="{% url 'cars' 'bought' %}">View inventory</a></div>{% endif %}</section>
+{% endblock %}

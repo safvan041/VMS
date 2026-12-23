@@ -1,0 +1,27 @@
+{% extends "vehicles/base.html" %}
+{% block title %}Documents{% endblock %}
+{% block breadcrumb %}Documents{% endblock %}
+{% block content %}
+  <div class="page-heading"><div><div class="eyebrow">RECORDS</div><h1>Documents</h1><p class="muted">Keep registrations, insurance, and vehicle paperwork in one place.</p></div><a class="button primary" href="{% url 'document-add' %}"><span>＋</span> Add document</a></div>
+  {% if owner_documents %}
+    <section class="panel table-panel">
+      <div class="panel-heading"><div><h2>Owner documents</h2><p class="muted">Uploaded owner identification and supporting documents</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>DOCUMENT TYPE</th><th>OWNER</th><th>VEHICLE NUMBER</th><th>FRONT SIDE</th><th>BACK SIDE</th><th></th></tr></thead><tbody>
+        {% for document in owner_documents %}<tr><td><strong>{{ document.get_document_type_display }}</strong></td><td>{{ document.owner.name }}</td><td>{% for vehicle in document.owner.vehicles.all %}{% if vehicle.vehicle_number %}<span class="vehicle-number-chip">{{ vehicle.vehicle_number }}</span>{% else %}—{% endif %}{% empty %}—{% endfor %}</td><td>{{ document.front_side.name|default:"—" }}</td><td>{{ document.back_side.name|default:"—" }}</td><td class="actions"><a href="{% url 'owner-edit' document.owner_id %}">Manage</a></td></tr>{% endfor %}
+      </tbody></table></div>
+    </section>
+  {% endif %}
+  {% if documents %}
+    <section class="panel table-panel{% if owner_documents %} separated-panel{% endif %}">
+      <div class="panel-heading"><div><h2>Vehicle documents</h2><p class="muted">{{ documents|length }} document record{{ documents|length|pluralize }}</p></div></div>
+      <div class="table-wrap"><table><thead><tr><th>DOCUMENT</th><th>TYPE</th><th>VEHICLE</th><th>DOCUMENT NO.</th><th>EXPIRY</th><th></th></tr></thead><tbody>
+        {% for document in documents %}<tr><td><strong>{{ document.name }}</strong></td><td><span class="type-mark">▤</span>{{ document.get_document_type_display }}</td><td>{{ document.vehicle|default:"—" }}</td><td>{{ document.document_number|default:"—" }}</td><td>{{ document.expiry_date|date:"M j, Y"|default:"—" }}</td><td class="actions"><a href="{% url 'document-edit' document.pk %}">Edit</a><a class="danger-link" href="{% url 'document-delete' document.pk %}">Delete</a></td></tr>{% endfor %}
+      </tbody></table></div>
+    </section>
+  {% elif not owner_documents %}
+    <section class="panel table-panel">
+      <div class="panel-heading"><div><h2>Vehicle documents</h2><p class="muted">Document register</p></div></div>
+      <div class="empty-state"><span class="empty-icon">▤</span><strong>No documents added yet</strong><p>Add a document record to keep vehicle details organized.</p><a class="button secondary" href="{% url 'document-add' %}">Add document</a></div>
+    </section>
+  {% endif %}
+{% endblock %}

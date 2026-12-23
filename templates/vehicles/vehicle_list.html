@@ -1,0 +1,14 @@
+{% extends "vehicles/base.html" %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block breadcrumb %}Inventory <span>/</span> {{ page_title }}{% endblock %}
+{% block content %}
+  <div class="page-heading"><div><div class="eyebrow">INVENTORY</div><h1>{{ page_title }}</h1><p class="muted">Keep track of your vehicle records and details.</p></div><a class="button primary" href="{% url 'car-add' %}"><span>＋</span> Add vehicle</a></div>
+  <div class="tabs"><a class="{% if status == 'bought' %}selected{% endif %}" href="{% url 'cars' 'bought' %}">Bought cars</a><a class="{% if status == 'sold' %}selected{% endif %}" href="{% url 'cars' 'sold' %}">Sold cars</a></div>
+  <section class="panel table-panel"><div class="panel-heading"><div><h2>{{ vehicles|length }} vehicle{{ vehicles|length|pluralize }}</h2><p class="muted">Your {{ status }} vehicle records</p></div></div>
+  {% if vehicles %}
+    <div class="table-wrap"><table><thead><tr><th>VEHICLE</th><th>REGISTRATION / VEHICLE NO.</th><th>OWNER</th><th>{% if status == 'bought' %}PURCHASED{% else %}SOLD FOR{% endif %}</th><th>STATUS</th><th></th></tr></thead><tbody>
+      {% for vehicle in vehicles %}<tr><td><strong>{{ vehicle.year }} {{ vehicle.make }} {{ vehicle.model }}</strong></td><td>{{ vehicle.registration_number }}<small class="table-sub">{{ vehicle.vehicle_number|default:"No vehicle number" }}</small></td><td>{{ vehicle.owner|default:"—" }}</td><td>{% if status == 'bought' %}${{ vehicle.purchase_price|floatformat:2 }}<small class="table-sub">{{ vehicle.purchase_date|date:"M j, Y" }}</small>{% else %}${{ vehicle.sale_price|default:"—" }}<small class="table-sub">{{ vehicle.sale_date|date:"M j, Y"|default:"No sale date" }}</small>{% endif %}</td><td><span class="badge {{ vehicle.status }}">{{ vehicle.get_status_display }}</span></td><td class="actions"><a href="{% url 'car-edit' vehicle.pk %}">Edit</a><a class="danger-link" href="{% url 'car-delete' vehicle.pk %}">Delete</a></td></tr>{% endfor %}
+    </tbody></table></div>
+  {% else %}<div class="empty-state"><span class="empty-icon">⌁</span><strong>No {{ status }} cars yet</strong><p>Add a vehicle record or switch to the other inventory tab.</p><a class="button secondary" href="{% url 'car-add' %}">Add vehicle</a></div>{% endif %}
+  </section>
+{% endblock %}

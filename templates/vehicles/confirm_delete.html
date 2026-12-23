@@ -1,0 +1,7 @@
+{% extends "vehicles/base.html" %}
+{% block title %}Delete record{% endblock %}
+{% block breadcrumb %}Delete record{% endblock %}
+{% block content %}
+  <div class="page-heading"><div><div class="eyebrow">WORKSPACE</div><h1>Delete record</h1><p class="muted">This action can't be undone.</p></div></div>
+  <section class="panel delete-panel"><span class="delete-icon">!</span><h2>Are you sure?</h2><p>You're about to permanently delete <strong>{{ object }}</strong>. This record will be removed from your workspace.</p><form method="post">{% csrf_token %}<div class="form-actions"><a class="button secondary" href="javascript:history.back()">Keep record</a><button class="button danger-button" type="submit">Delete permanently</button></div></form></section>
+{% endblock %}

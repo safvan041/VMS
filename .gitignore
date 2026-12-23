@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+vendor/
+.venv/
+venv/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Build and coverage output
+build/
+dist/
+out/
+coverage/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.next/
+.cache/
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editors and IDEs
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Operating systems
+.DS_Store
+Thumbs.db
+
+# Test artifacts
+.pytest_cache/
+.coverage
+coverage.xml
+
+# Local configuration and databases
+*.local
+*.sqlite
+*.sqlite3
+*.db
